@@ -29,6 +29,9 @@ export function AnthropicProvider({
         max_tokens: maxTokens,
         messages,
         stream,
+        // Automatic prompt caching: caches the system prompt and conversation
+        // history so each follow-up turn reads them back at a fraction of the price.
+        cache_control: { type: 'ephemeral' },
         ...(system ? { system } : {})
       };
 
