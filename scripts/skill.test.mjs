@@ -71,6 +71,7 @@ describe('skills/sola', () => {
     const listAll = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? listAll(path.join(d, e.name)) : [path.relative(dir, path.join(d, e.name)).split(path.sep).join('/')]);
     const all = listAll(dir).sort();
     for (const f of all) assert.match(f, /(\.md|\.json|\.png)$|^LICENSE$/, `${f} is a type the plugin directory refuses`);
+    assert.ok(!all.some((f) => /(^|\/)(AGENTS|CLAUDE|CLAUDE\.local)\.md$/.test(f)), `reserved instruction file in ${all.join(', ')}`);
     assert.ok(!all.some((f) => /vendor|scripts|\.sola$|\.m?js$/.test(f)), all.join(', '));
     const skill = readFileSync(path.join(dir, 'skills/sola-ui/SKILL.md'), 'utf8');
     const version = JSON.parse(readFileSync(path.join(ROOT, 'packages/preview/package.json'), 'utf8')).version;

@@ -207,7 +207,7 @@ for (const [title, names] of groups) {
   }
 }
 emit('reference/components.md', ref);
-emit('reference/AGENTS.md', read('AGENTS.md'));
+emit('reference/language-spec.md', read('AGENTS.md'));
 
 // ── examples (hand-written, checked by scripts/skill.test.mjs) ──────────────
 for (const f of readdirSync(path.join(ROOT, 'scripts/skill-src/examples'))) {
@@ -312,6 +312,7 @@ const pluginBody = (() => {
   return b.replaceAll('<SKILL_DIR>', '<skill-dir>');
 })();
 const PLUGIN_ALLOWED = /(\.md|\.json|\.png)$|^LICENSE$/;
+const PLUGIN_FORBIDDEN_NAMES = new Set(['AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md']);
 /** Fail the build if the plugin repo holds anything the directory would refuse. */
 function assertPluginFiles(dir) {
   const bad = [];
@@ -322,6 +323,7 @@ function assertPluginFiles(dir) {
       const rel = path.relative(dir, p).split(path.sep).join('/');
       if (statSync(p).isDirectory()) { walk(p); continue; }
       if (!PLUGIN_ALLOWED.test(rel)) bad.push(`${rel} (type not allowed)`);
+      else if (PLUGIN_FORBIDDEN_NAMES.has(f) || rel.startsWith('.claude/rules/')) bad.push(`${rel} (reserved filename/folder not allowed)`);
       else if (!rel.endsWith('.png') && readFileSync(p, 'utf8').startsWith('#!')) bad.push(`${rel} (starts with #!)`);
     }
   };
@@ -331,7 +333,7 @@ function assertPluginFiles(dir) {
 const putPluginSkill = (put) => {
   put('skills/sola-ui/SKILL.md', files.get('SKILL.md').split('\n---\n')[0] + '\n---\n\n' + pluginBody);
   put('skills/sola-ui/reference/components.md', files.get('reference/components.md'));
-  put('skills/sola-ui/reference/AGENTS.md', files.get('reference/AGENTS.md'));
+  put('skills/sola-ui/reference/language-spec.md', files.get('reference/language-spec.md'));
   for (const [rel, contents] of files) {
     if (!rel.startsWith('examples/') || !rel.endsWith('.sola')) continue;
     const name = path.basename(rel, '.sola');
@@ -351,21 +353,17 @@ if (repoDirArg) {
   putPluginSkill(put);
   put('.claude-plugin/plugin.json', JSON.stringify({
     name: 'sola-ui',
-    displayName: 'Sola UI',
     version: versions.ui,
     description,
     author: { name: 'Sola AIR', url: 'https://sola-air.dev' },
     homepage: 'https://sola-air.dev',
     repository: REPO_URL,
-    documentationUrl: 'https://sola-air.dev/docs',
-    privacyPolicyUrl: 'https://sola-air.dev/privacy#sola-ui-skill',
-    supportUrl: 'https://github.com/Rbm3267/sola-air/issues',
     license: 'MIT',
     keywords: ['sola', 'ui', 'components', 'design', 'web-components', 'zero-vdom']
   }, null, 2) + '\n');
   put('.claude-plugin/marketplace.json', JSON.stringify({
     name: 'sola-air',
-    description: 'Sola AIR plugins for Claude Code.',
+    metadata: { description: 'Sola AIR plugins for Claude Code.' },
     owner: { name: 'Sola AIR', url: 'https://sola-air.dev' },
     plugins: [{ name: 'sola-ui', source: './', description }]
   }, null, 2) + '\n');
@@ -401,7 +399,7 @@ claude plugin install sola-ui@sola-air
 
 - \`skills/sola-ui/SKILL.md\`: instructions
 - \`skills/sola-ui/reference/components.md\`: every component, its import path and props, generated from the package
-- \`skills/sola-ui/reference/AGENTS.md\`: the full \`.sola\` language spec
+- \`skills/sola-ui/reference/language-spec.md\`: the full \`.sola\` language spec
 - \`skills/sola-ui/examples/\`: designs, one per Markdown file, that pass the preview check in sola-air's CI
 
 The plugin is Markdown and JSON only. To check and preview a design it runs \`${PREVIEW_CMD}\`, which npx downloads from the npm registry with the compiler, core, design tokens and component sources. The preview reads only the \`.sola\` file you give it and writes one HTML file next to it. Nothing in the plugin reads credentials. MIT licensed.

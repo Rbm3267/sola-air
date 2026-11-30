@@ -88,4 +88,4 @@ Sola AIR is a compiler-first UI framework. A `.sola` file holds a component's sc
 - Shell: LauncherDock, CommandPalette, CompanionDrawer, ToastHost
 - AI and intent: IntentCard, IntentList, AmbientSuggestion, ConversationThread, ActionStrip, ConfidenceBadge, IntentSheet
 
-Props and defaults for each are in `reference/components.md`. The full language spec is `reference/AGENTS.md`. Working examples are in `examples/`.
+Props and defaults for each are in `reference/components.md`. The full language spec is `reference/language-spec.md`. Working examples are in `examples/`.

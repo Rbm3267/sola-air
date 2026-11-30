@@ -78,4 +78,4 @@ Sola AIR is a compiler-first UI framework. A `.sola` file holds a component's sc
 
 {{COMPONENT_LIST}}
 
-Props and defaults for each are in `reference/components.md`. The full language spec is `reference/AGENTS.md`. Working examples are in `examples/`.
+Props and defaults for each are in `reference/components.md`. The full language spec is `reference/language-spec.md`. Working examples are in `examples/`.
