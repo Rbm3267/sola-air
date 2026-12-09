@@ -353,6 +353,7 @@ if (repoDirArg) {
   putPluginSkill(put);
   put('.claude-plugin/plugin.json', JSON.stringify({
     name: 'sola-ui',
+    displayName: 'Sola UI',
     version: versions.ui,
     description,
     author: { name: 'Sola AIR', url: 'https://sola-air.dev' },
