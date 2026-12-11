@@ -30,7 +30,7 @@
   "dependencies": {
     "pg": "^8.11.0",
     "mysql2": "^3.6.0",
-    "ws": "^8.14.0"
+    "ws": "^8.23.2"
   },
   "publishConfig": {
     "access": "public",
