@@ -1,0 +1,47 @@
+{
+  "name": "@sola-air-ui/ag-ui",
+  "version": "0.1.0",
+  "description": "Zero-dependency AG-UI protocol client and SSE server adapter for Sola AIR — streams agent steps, JSON Patch state deltas, frontend tools, and HITL approvals into Sola reactive signals",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./sola": "./src/sola.js",
+    "./server": "./src/server.js",
+    "./protocol": "./src/protocol.js",
+    "./patch": "./src/patch.js"
+  },
+  "scripts": {
+    "test": "node --test test/ag-ui.test.js"
+  },
+  "keywords": [
+    "sola",
+    "sola-air",
+    "ag-ui",
+    "agent-ui",
+    "generative-ui",
+    "sse",
+    "hitl",
+    "copilot",
+    "signals"
+  ],
+  "license": "MIT",
+  "homepage": "https://sola-air.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rbm3267/sola-air.git"
+  },
+  "peerDependencies": {
+    "@sola-air-ui/core": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@sola-air-ui/core": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
